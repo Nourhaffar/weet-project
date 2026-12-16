@@ -5,21 +5,12 @@ import LogoLoop from "./LogoLoop";
 export function AboutSection() {
   const categoryLogos = ABOUT_CATEGORIES.map((category) => ({
     node: (
-      <div className="group flex items-center gap-3.5 rounded-2xl bg-[#efefe9]/75 p-2.5 transition-colors hover:bg-[#efefe9]">
-        <div className="h-14 w-16 shrink-0 overflow-hidden rounded-xl">
-          <img
-            src={category.image}
-            alt={category.alt}
-            loading="lazy"
-            width={160}
-            height={140}
-            style={{ width: "100%", height: "100%", objectFit: "cover" }}
-            className="transition-transform duration-500 group-hover:scale-105"
-          />
-        </div>
-        <span className="inline-flex items-center whitespace-nowrap rounded-full bg-[#e6e18b] px-4 py-1.5 text-sm font-semibold text-[#1a2418]">
-          {category.label}
-        </span>
+      <div className="group inline-flex h-12 items-center gap-3 whitespace-nowrap rounded-full border border-[#1a2418]/15 bg-white/60 pl-4 pr-6 text-base font-medium tracking-[-0.01em] text-[#1a2418] transition-colors duration-200 hover:border-[#1a2418] hover:bg-[#e6e18b]">
+        <span
+          aria-hidden="true"
+          className="h-2.5 w-2.5 rounded-full bg-[#e6e18b] ring-1 ring-[#1a2418]/40 transition-colors duration-200 group-hover:bg-[#1a2418]"
+        />
+        {category.label}
       </div>
     ),
     title: category.label,
@@ -81,7 +72,7 @@ export function AboutSection() {
             logos={categoryLogos}
             speed={60}
             direction="left"
-            logoHeight={56}
+            logoHeight={48}
             gap={16}
             hoverSpeed={0}
             fadeOut

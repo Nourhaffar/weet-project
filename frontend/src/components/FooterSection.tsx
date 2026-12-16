@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowUp, MessageCircle, Send, X } from "lucide-react";
 import { FOOTER_BG_IMAGE } from "@/data/verdaago";
+import FoldText from "./FoldText";
 
 const USEFUL_LINKS = [
   { label: "Company", href: "#about" },
@@ -62,9 +63,27 @@ export function FooterSection() {
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6 lg:px-8">
         {/* Giant Centered Brand Title */}
         <div className="text-center">
-          <p className="select-none text-6xl font-semibold leading-none tracking-[-0.03em] text-[#e6e18b] sm:text-8xl lg:text-[130px]">
-            VerdaAgo
-          </p>
+          <FoldText
+            text="VerdaAgo"
+            foldStyle="paper"
+            splitBy="char"
+            hinge="top"
+            trigger="scroll"
+            foldAngle={92}
+            duration={0.65}
+            stagger={0.045}
+            staggerFrom="start"
+            ease="power3.out"
+            hoverRefold={true}
+            refoldRadius={140}
+            refoldAngle={45}
+            perspective={700}
+            creaseShading={0.55}
+            fontSize="clamp(3.75rem, 10vw, 130px)"
+            fontWeight={600}
+            color="#e6e18b"
+            style={{ letterSpacing: "-0.03em", lineHeight: 1, userSelect: "none" }}
+          />
         </div>
 
         {/* 3-Column Glassmorphism Card */}

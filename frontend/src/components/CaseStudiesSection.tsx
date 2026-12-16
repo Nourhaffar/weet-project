@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CASE_STUDIES } from "@/data/verdaago";
 import { ActionPillButton } from "./ActionPillButton";
+import TiltedCard, { TiltedCardLayer } from "./TiltedCard";
 
 export function CaseStudiesSection() {
   return (
@@ -27,41 +28,56 @@ export function CaseStudiesSection() {
 
         {/* 3-Column Image Cards */}
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {CASE_STUDIES.map((study) => (
+          {CASE_STUDIES.map((study, index) => (
             <article key={study.title} className="group flex flex-col">
               <Link
                 href="#contact"
-                className="relative block aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#1b3318] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e6e18b]"
+                className="relative block aspect-[4/3] w-full rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e6e18b]"
               >
-                <img
-                  src={study.image}
-                  alt={study.alt}
-                  loading="lazy"
-                  width={900}
-                  height={675}
-                  className="h-full w-full object-cover"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#1b2216]/85 via-[#1b2216]/25 to-transparent"
-                />
+                <TiltedCard
+                  imageSrc={study.image}
+                  altText={study.alt}
+                  captionText={study.title}
+                  containerWidth="100%"
+                  containerHeight="100%"
+                  imageWidth="100%"
+                  imageHeight="100%"
+                  radius={16}
+                  rotateAmplitude={12}
+                  scaleOnHover={1.05}
+                  glare={0.45}
+                  shadow={0.5}
+                  introDelay={index * 100}
+                >
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -z-10 bg-[#1b3318]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1b2216]/85 via-[#1b2216]/25 to-transparent"
+                  />
 
-                <div className="absolute inset-x-0 bottom-0 p-6">
-                  <div className="flex flex-wrap gap-2">
-                    {study.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full border border-white/45 bg-black/20 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-white backdrop-blur-xs"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+                  <TiltedCardLayer
+                    depth={30}
+                    className="pointer-events-none flex flex-col justify-end p-6"
+                  >
+                    <div className="flex flex-wrap gap-2">
+                      {study.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-full border border-white/45 bg-black/20 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-wider text-white backdrop-blur-xs"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
 
-                  <h3 className="mt-3 text-2xl font-semibold text-white transition-colors group-hover:text-[#e6e18b]">
-                    {study.title}
-                  </h3>
-                </div>
+                    <h3 className="mt-3 text-2xl font-semibold text-white transition-colors group-hover:text-[#e6e18b]">
+                      {study.title}
+                    </h3>
+                  </TiltedCardLayer>
+                </TiltedCard>
               </Link>
             </article>
           ))}
